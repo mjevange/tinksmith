@@ -22,7 +22,7 @@ class Option:
 
 @lru_cache(maxsize=1)
 def _data() -> dict:
-    text = resources.files("tinklebud").joinpath("data/consoles.json").read_text("utf-8")
+    text = resources.files("tinksmith").joinpath("data/consoles.json").read_text("utf-8")
     return json.loads(text)
 
 

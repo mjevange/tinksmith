@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tinklebud import checks, devices
-from tinklebud.settings_map import SettingsMap
+from tinksmith import checks, devices
+from tinksmith.settings_map import SettingsMap
 from tests.fixtures import make_profile
 
 SIX = devices.get("6x-ce")

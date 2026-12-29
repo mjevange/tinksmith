@@ -4,7 +4,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from tinklebud import firmware as fw
+from tinksmith import firmware as fw
 from tests.test_cli import run
 
 PAGE = """

@@ -20,9 +20,9 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
 from tests.fixtures import make_profile  # noqa: E402
-from tinklebud import devices, setup, wizard  # noqa: E402
-from tinklebud.settings_map import SettingsMap  # noqa: E402
-from tinklebud.ui import UI  # noqa: E402
+from tinksmith import devices, setup, wizard  # noqa: E402
+from tinksmith.settings_map import SettingsMap  # noqa: E402
+from tinksmith.ui import UI  # noqa: E402
 
 ANSWERS = ["1", "", "n", "", "", "1", "", "LG C8", "", "", "", "", "n"]
 SHOW = 58  # lines shown (from the top)
@@ -68,11 +68,11 @@ def render(lines: list) -> str:
             colour = "#d787ff"
         body.append(f'<text x="{pad}" y="{top + (i + 1) * lh - 5}" fill="{colour}" '
                     f'xml:space="preserve">{escape(line)}</text>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="TINKleBUD wizard in a terminal">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="TinkSmith wizard in a terminal">
 <rect width="{width}" height="{height}" rx="10" fill="#1d1d22"/>
 <rect width="{width}" height="30" rx="10" fill="#2c2c33"/><rect y="20" width="{width}" height="10" fill="#2c2c33"/>
 <circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
-<text x="{width / 2}" y="20" text-anchor="middle" fill="#9a9aa5" font-family="ui-sans-serif, sans-serif" font-size="13">tinklebud</text>
+<text x="{width / 2}" y="20" text-anchor="middle" fill="#9a9aa5" font-family="ui-sans-serif, sans-serif" font-size="13">tinksmith</text>
 <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14">
 {chr(10).join(body)}
 </g>

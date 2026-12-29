@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tinklebud.cli import main
-from tinklebud.profile import Profile
-from tinklebud.settings_map import SettingsMap
+from tinksmith.cli import main
+from tinksmith.profile import Profile
+from tinksmith.settings_map import SettingsMap
 from tests.fixtures import make_profile
 
 MAP = SettingsMap.bundled()
@@ -107,7 +107,7 @@ class ButtonsTests(unittest.TestCase):
         self.assertIn("no such profile", text)
 
     def test_list_flags_missing_targets(self):
-        from tinklebud.profmap import ProfMap
+        from tinksmith.profmap import ProfMap
         pm = ProfMap()
         pm.set(0, "Gone/old.rt6")
         (self.root / "profile" / "prof.map").write_bytes(pm.to_bytes())

@@ -11,18 +11,18 @@ them up is the main reason a profile someone else made doesn't work on your setu
 | **Look** | Taste: how the picture looks | scanlines, mask, mask file, saturation, brightness, BFI | you change your mind |
 | **Fit** | Taste: how the picture sits on screen | aspect (4:3, 16:9), scaling mode, crop | you change your mind |
 
-**Your setup** is the first three: which Tink, which display, which sources. TINKleBUD keeps it
-in `tinklebud.json` on the card (`tinklebud setup`). A profile works for you when its source
+**Your setup** is the first three: which Tink, which display, which sources. TinkSmith keeps it
+in `tinksmith.json` on the card (`tinksmith setup`). A profile works for you when its source
 and display settings match your setup; whether you *like* it is down to its look and fit.
 
 So:
 
 - A community CRT profile with a beautiful **look** may ask for the wrong **source** (made
-  for SCART when you use HD15) or **display** (4K on a 1080p TV). `tinklebud check` finds
-  that; `tinklebud retarget` fixes it without touching the look.
+  for SCART when you use HD15) or **display** (4K on a 1080p TV). `tinksmith check` finds
+  that; `tinksmith retarget` fixes it without touching the look.
 - Your favourite **fit** can be copied to every profile with
   `copy-settings --group fit`, and the same for `--group look` and `--group colour`.
-- The **Tink** layer is mostly invisible: TINKleBUD detects the model from the firmware file
+- The **Tink** layer is mostly invisible: TinkSmith detects the model from the firmware file
   on the card and uses the right storage for it.
 
 ## Words used in the menus and this tool

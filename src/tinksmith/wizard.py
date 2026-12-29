@@ -1,4 +1,4 @@
-"""The guided wizard: `tinklebud` with no command.
+"""The guided wizard: `tinksmith` with no command.
 
 It describes your setup (Tink, display, consoles) by asking, after first reading what the card
 already says, then offers the everyday jobs. Every job runs the same code as the matching
@@ -41,7 +41,7 @@ def main(ui: UI | None = None, candidates=None) -> int:
 def run(ui: UI, candidates=None) -> None:
     root, kind = pick_card(ui, candidates)
     if kind == "empty":
-        if ui.yes_no(f"{root} is empty. Build a fresh RetroTINK card on it?"):
+        if ui.yes_no(f"{root} is empty. Forge a fresh RetroTINK card on it?"):
             root = fresh_card(ui, root, candidates)
         else:
             raise Quit()
@@ -58,15 +58,15 @@ def run(ui: UI, candidates=None) -> None:
             "manage": ("Manage profiles and buttons",
                        "check your buttons, fit a profile pack, set buttons, comparison rounds"),
             "describe": ("Describe my RetroTINK, consoles and TV",
-                         "doesn't change your profiles; lets TINKleBUD check and fit them for you"),
+                         "doesn't change your profiles; lets TinkSmith check and fit them for you"),
             "firmware": ("Update the firmware on this card",
                          "downloads RetroTINK's newest release and explains how to install it"),
-            "fresh": ("Build a fresh card on another, empty card",
+            "fresh": ("Forge a fresh card on another, empty card",
                       "stock image + firmware, optional copy of your profiles"),
         }
         order = (["manage", "describe"] if has_setup else ["describe", "manage"]) + ["firmware", "fresh"]
         if not has_setup:
-            ui.note("TINKleBUD doesn't know your consoles and TV yet: describing them comes first.")
+            ui.note("TinkSmith doesn't know your consoles and TV yet: describing them comes first.")
         pick = order[ui.menu("What would you like to do?", [options[k] for k in order])]
         if pick == "fresh":
             target, _ = pick_card(ui, candidates, want="empty")
@@ -168,7 +168,7 @@ def format_flow(ui: UI, disks: list) -> Path:
 
 def fresh_card(ui: UI, target: Path, candidates=None, old: Path | None = None) -> Path:
     from . import fresh
-    ui.heading("Build a fresh card")
+    ui.heading("Forge a fresh card")
     model = choose_model(ui)
     if old is None:
         cards = [p for p, k in card.find_cards(candidates) if k == "retrotink"]
@@ -311,7 +311,7 @@ def install_guide(ui: UI, current: str | None, new: str, bootable: bool) -> None
         ]
     for n, step in enumerate(steps, 1):
         ui.say(f"  {n}. {step}")
-    ui.warn("Blinking red LED = the install failed: unplug, bring the card back, run tinklebud again.")
+    ui.warn("Blinking red LED = the install failed: unplug, bring the card back, run tinksmith again.")
 
 
 # --- setup ------------------------------------------------------------------------------------
@@ -369,7 +369,7 @@ def setup_flow(ui: UI, root: Path, auto: bool, model=None) -> dict:
     data["display"] = disp
     path = su.save(root, data)
     ui.ok(f"setup saved ({path.name})")
-    ui.say("Not sure which other output modes your TV accepts? TINKleBUD can add one test profile")
+    ui.say("Not sure which other output modes your TV accepts? TinkSmith can add one test profile")
     ui.say("per mode to your spare remote buttons; you try them at the TV, and it puts your")
     ui.say("buttons back afterwards.")
     if ui.yes_no("Add the output test buttons?", default=False):
@@ -412,7 +412,7 @@ def jobs(ui: UI, root: Path) -> None:
             ("Make a comparison round on spare buttons", "one setting, a few values, flip at the TV"),
             ("Test TV outputs", "find which output modes your TV accepts"),
             ("Update the firmware on this card", ""),
-            ("Describe my RetroTINK, consoles and TV", "review or change what TINKleBUD knows"),
+            ("Describe my RetroTINK, consoles and TV", "review or change what TinkSmith knows"),
             ("Done", ""),
         ], default=10)
         if i == 0:
@@ -490,7 +490,7 @@ def pick_profile(ui: UI, root: Path, question: str = "Which profile?") -> Path |
     base = root / card.PROFILE_DIR
     choices, labels = [], []
     for label, rel in pm.entries():
-        if rel.startswith("_TINKleBUD "):          # a test's temporary profiles
+        if rel.startswith("_TinkSmith "):          # a test's temporary profiles
             continue
         if rel and (base / rel).is_file() and base / rel not in choices:
             choices.append(base / rel)

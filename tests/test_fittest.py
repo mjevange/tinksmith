@@ -4,11 +4,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tinklebud import devices, fittest, setup
-from tinklebud.profile import Profile
-from tinklebud.profmap import ProfMap
-from tinklebud.settings_map import SettingsMap
-from tinklebud.ui import UI
+from tinksmith import devices, fittest, setup
+from tinksmith.profile import Profile
+from tinksmith.profmap import ProfMap
+from tinksmith.settings_map import SettingsMap
+from tinksmith.ui import UI
 from tests.fixtures import make_profile
 
 MAP = SettingsMap.bundled(devices.get("6x-ce"))
@@ -43,7 +43,7 @@ class FitTest(unittest.TestCase):
     def test_start_then_apply_to_whole_folder(self):
         base = self.root / "profile" / "_Packs" / "Matty Pack" / "A Fill.rt4"
         fittest.start(UI(answers=[], out=io.StringIO()), self.root, self.data, MAP, base)
-        data = json.loads((self.root / "tinklebud.json").read_text())
+        data = json.loads((self.root / "tinksmith.json").read_text())
         plan = data["pending_fit_test"]["buttons"]
         self.assertEqual(len(plan), 5)
         pm = ProfMap.load(self.root / "profile" / "prof.map")
@@ -54,7 +54,7 @@ class FitTest(unittest.TestCase):
             body = Profile.load(self.root / "profile" / "_Packs" / "Matty Pack" / name).body
             self.assertEqual(MAP.get("scaling-crop-setup.top-trim").decode(body, 2), -4)
             self.assertEqual(MAP.get("scaling-crop-setup.bottom-trim").decode(body, 2), -4)
-        data = json.loads((self.root / "tinklebud.json").read_text())
+        data = json.loads((self.root / "tinksmith.json").read_text())
         self.assertNotIn("pending_fit_test", data)
         pm = ProfMap.load(self.root / "profile" / "prof.map")
         self.assertEqual([pm.get(i) for i in range(2, 12)], [""] * 10)
@@ -71,7 +71,7 @@ class Borrowing(FitTest):
         out = io.StringIO()
         fittest.start(UI(answers=["y"], out=out), self.root, self.data, MAP, base)
         self.assertIn("Borrow button(s) 8, 9, 10, 11, 12", out.getvalue())
-        data = json.loads((self.root / "tinklebud.json").read_text())
+        data = json.loads((self.root / "tinksmith.json").read_text())
         self.assertEqual(sorted(data["pending_fit_test"]["buttons"], key=int), ["8", "9", "10", "11", "12"])
         pm = ProfMap.load(self.root / "profile" / "prof.map")
         self.assertEqual(pm.get(0), "_Packs/Matty Pack/A Fill.rt4")     # the tested profile stays

@@ -1,4 +1,4 @@
-"""tinklebud command-line interface."""
+"""tinksmith command-line interface."""
 
 from __future__ import annotations
 
@@ -438,7 +438,7 @@ def cmd_check(args) -> int:
     data = su.load(root)
     if data is None:
         print("note: no setup on this card yet, so input/output checks are skipped "
-              "(run: tinklebud setup CARD --detect --save)")
+              "(run: tinksmith setup CARD --detect --save)")
     model_key = ((data or {}).get("tink") or {}).get("model")
     model = devices.get(args.device or model_key or (devices.detect(root)[0] or
                         devices.get(devices.DEFAULT_MODEL)).key)
@@ -505,7 +505,7 @@ def cmd_retarget(args) -> int:
     root = card.find_root(args.card)
     data = su.load(root)
     if not data:
-        raise ValueError("no setup on this card yet: run 'tinklebud setup CARD --detect --save' first")
+        raise ValueError("no setup on this card yet: run 'tinksmith setup CARD --detect --save' first")
     sources = data.get("sources") or []
     if args.source:
         chosen = [s for s in sources if s["name"].lower() == args.source.lower()]
@@ -721,7 +721,7 @@ def cmd_pack(args) -> int:
     data = su.load(root)
     if not data:
         print("note: no setup on this card, so the pack keeps its profiles' own input/output "
-              "(run: tinklebud setup CARD --detect --save)")
+              "(run: tinksmith setup CARD --detect --save)")
     model = devices.get(args.device or ((data or {}).get("tink") or {}).get("model")
                         or devices.DEFAULT_MODEL)
     pack = packs.load(args.name)
@@ -739,9 +739,9 @@ def cmd_pack(args) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
-        prog="tinklebud",
+        prog="tinksmith",
         description="Edit RetroTINK profiles and remote-button maps on the SD card.")
-    ap.add_argument("--version", action="version", version=f"tinklebud {__version__}")
+    ap.add_argument("--version", action="version", version=f"tinksmith {__version__}")
     sub = ap.add_subparsers(dest="command")
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--device", help="RetroTINK model: 6x-ce or 4k (default: detect "
@@ -756,7 +756,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = add("backup", help="copy the whole card to a timestamped folder")
     sp.add_argument("card")
-    sp.add_argument("dest", nargs="?", help="parent folder (default ~/tinklebud-backups)")
+    sp.add_argument("dest", nargs="?", help="parent folder (default ~/tinksmith-backups)")
     sp.set_defaults(func=cmd_backup)
 
     sp = add("settings", help="list setting keys and their values")
@@ -782,7 +782,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.set_defaults(func=cmd_diff)
 
     sp = add("set", help="change settings in a profile",
-                        description="Example: tinklebud set P.rt6 hdmi-output.hdr=Off -o P2.rt6")
+                        description="Example: tinksmith set P.rt6 hdmi-output.hdr=Off -o P2.rt6")
     sp.add_argument("profile")
     sp.add_argument("assignments", nargs="+", metavar="key=value")
     dest = sp.add_mutually_exclusive_group()
@@ -800,13 +800,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--keys", "-k", help="comma-separated setting keys")
     sp.add_argument("--group", "-g", action="append",
                     help="a group of settings: fit, look, colour, bfi, sync, sampling, source, "
-                         "display (repeatable; see 'tinklebud groups')")
+                         "display (repeatable; see 'tinksmith groups')")
     sp.add_argument("--out-dir", help="write copies here instead of editing targets in place")
     sp.add_argument("--no-backup", action="store_true", help="skip backups when editing in place")
     sp.set_defaults(func=cmd_copy_settings)
 
     sp = add("setup", help="show or set your setup: Tink model, display output, sources",
-             description="The setup (tinklebud.json on the card) says what profiles must match: "
+             description="The setup (tinksmith.json on the card) says what profiles must match: "
                          "the Tink model, what your TV accepts, and how each console connects.")
     sp.add_argument("card")
     sp.add_argument("--detect", action="store_true",
@@ -837,7 +837,7 @@ def build_parser() -> argparse.ArgumentParser:
              description="Writes copies of profiles with your setup's input, output and HDR, and "
                          "Triple Buffer replaced by Frame so BFI can work. Look and fit are kept. "
                          "Folders are processed recursively and keep their structure.")
-    sp.add_argument("card", help="the card whose setup (tinklebud.json) to use")
+    sp.add_argument("card", help="the card whose setup (tinksmith.json) to use")
     sp.add_argument("profiles", nargs="+", help="profiles or folders")
     dest = sp.add_mutually_exclusive_group(required=True)
     dest.add_argument("--out-dir", help="write the retargeted copies here")
@@ -847,7 +847,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.set_defaults(func=cmd_retarget)
 
     sp = add("variants", help="make one profile per value, for side-by-side comparison",
-             description="Example: tinklebud variants 'KV.rt6' processing-effects-setup.mask.strength=-6,0,6 "
+             description="Example: tinksmith variants 'KV.rt6' processing-effects-setup.mask.strength=-6,0,6 "
                          "--card CARD --buttons 7-9   (one change per variant)")
     sp.add_argument("base", help="the profile to vary")
     sp.add_argument("changes", nargs="+", metavar="key=v1,v2,...")
@@ -874,7 +874,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = add("init", help="build a fresh card: stock image, firmware, your old profiles",
              description="Builds a RetroTINK SD card on an EMPTY, already formatted card "
-                         "(FAT32; TINKleBUD never formats). Downloads RetroTINK's stock SD image "
+                         "(FAT32; TinkSmith never formats). Downloads RetroTINK's stock SD image "
                          "and firmware unless you give them.")
     sp.add_argument("target", help="the empty card's folder")
     sp.add_argument("--model", default="6x-ce", help="6x-ce (default), 4k-pro or 4k-ce")
@@ -889,7 +889,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = add("pack", help="load a profile pack (e.g. matty) onto the remote's buttons",
              description="Builds a pack's profiles from the stock ones on the card, fitted to your "
-                         "setup, and puts them on buttons. 'tinklebud pack --list' shows the packs.")
+                         "setup, and puts them on buttons. 'tinksmith pack --list' shows the packs.")
     sp.add_argument("card", nargs="?")
     sp.add_argument("name", nargs="?", help="the pack, e.g. matty")
     sp.add_argument("--list", action="store_true", help="list the packs")

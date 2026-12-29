@@ -3,19 +3,19 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tinklebud"
+name = "tinksmith"
 version = "0.3.0"
-description = "Offline editor for RetroTINK profiles and remote-button maps on the SD card"
+description = "Edit RetroTINK 6X CE / 4K profiles and remote buttons from the SD card: guided wizard, profile packs, fresh cards, firmware"
 readme = "README.md"
 license = "GPL-3.0-or-later"
 requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
-tinklebud = "tinklebud.cli:main"
+tinksmith = "tinksmith.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-tinklebud = ["data/*.json", "data/*.md", "data/packs/*.json"]
+tinksmith = ["data/*.json", "data/*.md", "data/packs/*.json"]

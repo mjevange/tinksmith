@@ -1,7 +1,7 @@
 import unittest
 
-from tinklebud import consoles, devices
-from tinklebud.settings_map import SettingsMap
+from tinksmith import consoles, devices
+from tinksmith.settings_map import SettingsMap
 
 INPUTS = {v for v, _ in SettingsMap.bundled().get("main-menu.input-source").codec.values}
 

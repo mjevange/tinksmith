@@ -5,11 +5,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tinklebud import devices, outputtest, setup
-from tinklebud.profile import Profile
-from tinklebud.profmap import ProfMap
-from tinklebud.settings_map import SettingsMap
-from tinklebud.ui import UI
+from tinksmith import devices, outputtest, setup
+from tinksmith.profile import Profile
+from tinksmith.profmap import ProfMap
+from tinksmith.settings_map import SettingsMap
+from tinksmith.ui import UI
 from tests.fixtures import make_profile
 
 SIX = devices.get("6x-ce")
@@ -43,7 +43,7 @@ class OutputTest(unittest.TestCase):
         outputtest.start(UI(answers=[], out=out), self.root, self.data, SIX)
         text = out.getvalue()
         self.assertIn("Keep Cur. Res is ON", text)
-        pending = json.loads((self.root / "tinklebud.json").read_text())["pending_output_test"]
+        pending = json.loads((self.root / "tinksmith.json").read_text())["pending_output_test"]
         # 6X outputs minus the current one: 1080p60, 1080p50, 1440p60, 1440p50, 1080p100
         self.assertEqual(sorted(pending["buttons"].values()),
                          sorted(["1080p60", "1080p50", "1440p60", "1440p50", "1080p100"]))
@@ -53,11 +53,11 @@ class OutputTest(unittest.TestCase):
         self.assertEqual(MAP.get("hdmi-output.output-resolution").decode(Profile.load(test_file).body),
                          pending["buttons"]["7"])
 
-        data = json.loads((self.root / "tinklebud.json").read_text())
+        data = json.loads((self.root / "tinksmith.json").read_text())
         answers = ["y"] + ["y" if pending["buttons"][b] in ("1080p60", "1080p100") else "n"
                            for b in pending["buttons"]] + ["n"]
         outputtest.resume(UI(answers=answers, out=io.StringIO()), self.root, data)
-        data = json.loads((self.root / "tinklebud.json").read_text())
+        data = json.loads((self.root / "tinksmith.json").read_text())
         self.assertEqual(data["display"]["accepts"], ["1080p100", "1080p120", "1080p60"])
         self.assertNotIn("pending_output_test", data)
         pm = ProfMap.load(self.root / "profile" / "prof.map")

@@ -1,6 +1,6 @@
 import unittest
 
-from tinklebud.profile import CRC_OFFSET, Profile, ProfileError, crc16_xmodem, is_profile_path
+from tinksmith.profile import CRC_OFFSET, Profile, ProfileError, crc16_xmodem, is_profile_path
 from tests.fixtures import make_profile
 
 

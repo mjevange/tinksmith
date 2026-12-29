@@ -1,6 +1,6 @@
 import unittest
 
-from tinklebud.profmap import MAP_SIZE, POWER_ON, SLOT_SIZE, ProfMap, ProfMapError, slot_for
+from tinksmith.profmap import MAP_SIZE, POWER_ON, SLOT_SIZE, ProfMap, ProfMapError, slot_for
 
 
 class ProfMapTests(unittest.TestCase):

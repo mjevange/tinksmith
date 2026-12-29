@@ -1,6 +1,6 @@
 """Synthetic profiles built in code, so no real profile files ship with the repo."""
 
-from tinklebud.profile import HEADER_SIZE, MAGIC, Profile
+from tinksmith.profile import HEADER_SIZE, MAGIC, Profile
 
 BODY_SIZE = 22876  # body size written by current RT4K / 6X CE firmware
 

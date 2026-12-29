@@ -3,7 +3,7 @@
 Fill crops mostly depend on the console (how many lines its games draw), and packs start from
 a per-console default. When a picture still spills past the screen or leaves bars (an unusual
 TV, a game with odd borders), this tries a few crops side by side. The card goes to the
-RetroTINK and back, so the test is remembered in tinklebud.json ("pending_fit_test").
+RetroTINK and back, so the test is remembered in tinksmith.json ("pending_fit_test").
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from . import setup as su
 from .profile import Profile
 from .profmap import ProfMap
 
-TEST_FOLDER = "_TINKleBUD fill test"
+TEST_FOLDER = "_TinkSmith fill test"
 TOP, BOTTOM = "scaling-crop-setup.top-trim", "scaling-crop-setup.bottom-trim"
 
 
@@ -99,7 +99,7 @@ def start(ui, root: Path, data: dict, smap, base: Path) -> None:
         ui.say(f"  button {b:>2}: {describe(t, bt, now)}")
     ui.say("At the TV, press each one with a game running. Pick the one where the picture fills")
     ui.say("the screen top to bottom with nothing cut off. Then bring the card back and run")
-    ui.say("tinklebud again: it will ask which one, and apply it.")
+    ui.say("tinksmith again: it will ask which one, and apply it.")
 
 
 def resume(ui, root: Path, data: dict, smap) -> None:

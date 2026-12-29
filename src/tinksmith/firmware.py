@@ -27,7 +27,7 @@ REPO = "RetroTINK-LLC/firmware"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main"
 PAGES = {"experimental": f"{RAW}/4k-experimental.md", "stable": f"{RAW}/4k.md"}
 SD_IMAGES_API = f"https://api.github.com/repos/{REPO}/contents/RetroTINK-4K/SD%20card%20images"
-USER_AGENT = "tinklebud"
+USER_AGENT = "tinksmith"
 
 FIRMWARE_FILE = re.compile(r"^(rt4kup\.bin|rt(?:4k|4kce|6x)_[0-9a-z]+\.rbf)$", re.I)
 _VERSION_HEAD = re.compile(r"^##\s+Version\s+([0-9][0-9A-Za-z.\-]*)\s*(?:\(([^)]*)\))?", re.M)

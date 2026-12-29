@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tinklebud import card
-from tinklebud.profile import Profile
+from tinksmith import card
+from tinksmith.profile import Profile
 from tests.fixtures import make_profile
 
 
@@ -90,7 +90,7 @@ class CardTests(unittest.TestCase):
         again = Profile.load(self.prof)
         self.assertTrue(again.crc_ok)
         self.assertEqual(again.body[592], 1)
-        self.assertEqual(list(self.prof.parent.glob(".tinklebud-*")), [])
+        self.assertEqual(list(self.prof.parent.glob(".tinksmith-*")), [])
 
     def test_backup_copies_everything(self):
         dest = card.backup(self.root, Path(self.tmp.name) / "backups")

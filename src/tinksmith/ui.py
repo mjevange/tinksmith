@@ -11,10 +11,10 @@ import sys
 from pathlib import Path
 
 BANNER = r"""
- _____   ___   _  _   _  __  _         ___   _   _   ___
-|_   _| |_ _| | \| | | |/ / | |  ___  | _ ) | | | | |   \
-  | |    | |  | .` | | ' <  | | / -_) | _ \ | |_| | | |) |
-  |_|   |___| |_|\_| |_|\_\ |_| \___| |___/  \___/  |___/
+  ____________    _____  _        _     ___          _  _     _
+  \__      __/   |_   _|(_) _ _  | |__ / __| _ __   (_)| |_  | |_
+     |____|        | |  | || ' \ | / / \__ \| '  \  | ||  _| | ' \
+    /______\       |_|  |_||_||_||_\_\ |___/|_|_|_| |_| \__| |_||_|
 """
 
 
@@ -240,7 +240,7 @@ def menu_key(key: str, cur: int, n: int) -> tuple:
 
 
 def _can_use_keys() -> bool:
-    if os.environ.get("TINKLEBUD_NO_ARROWS"):
+    if os.environ.get("TINKSMITH_NO_ARROWS"):
         return False
     try:
         import termios  # noqa: F401

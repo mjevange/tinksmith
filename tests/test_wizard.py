@@ -6,9 +6,9 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from tinklebud import devices, fresh, setup, wizard
-from tinklebud.settings_map import SettingsMap
-from tinklebud.ui import UI
+from tinksmith import devices, fresh, setup, wizard
+from tinksmith.settings_map import SettingsMap
+from tinksmith.ui import UI
 from tests.fixtures import make_profile
 
 MAP = SettingsMap.bundled(devices.get("6x-ce"))
@@ -58,7 +58,7 @@ class Wizard(unittest.TestCase):
             "",         # jobs: done
             "n",        # don't eject
         ], [self.root])
-        data = json.loads((self.root / "tinklebud.json").read_text())
+        data = json.loads((self.root / "tinksmith.json").read_text())
         self.assertEqual(data["tink"]["model"], "6x-ce")
         self.assertEqual(data["sources"], [{"name": "Super Nintendo / Super Famicom", "console": "snes",
                                             "connection": "rgb_hd15", "input": "HD15/RGBS"}])
@@ -77,7 +77,7 @@ class Wizard(unittest.TestCase):
             "n", "",                # no HDR, no output test
             "q",                    # quit at jobs menu
         ], [self.root])
-        data = json.loads((self.root / "tinklebud.json").read_text())
+        data = json.loads((self.root / "tinksmith.json").read_text())
         self.assertEqual(data["sources"][0]["name"], "Atari 7800")
         self.assertEqual(data["sources"][0]["input"], "Front/CVBS")
         self.assertEqual(data["display"], {"name": "", "output": "1080p60",
@@ -93,7 +93,7 @@ class Wizard(unittest.TestCase):
             return fresh.Result(files=1, image="Rt6x_1770_sdcard.zip", firmware="1.99.29",
                                 update_method="reset")
 
-        from tinklebud import firmware as fw
+        from tinksmith import firmware as fw
         rels = [fw.Release("1.99.30", "2026-12-19", "u", None), fw.Release("1.99.29", "2026-12-12", "u", None)]
         with mock.patch.object(fresh, "build", side_effect=fake_build) as build, \
                 mock.patch.object(fw, "releases", return_value=rels):
@@ -117,7 +117,7 @@ class Wizard(unittest.TestCase):
     def test_card_with_setup_goes_to_jobs_and_firmware(self):
         setup.save(self.root, {"tink": {"model": "6x-ce"}, "display": {"output": "1080p120"},
                                "sources": [{"name": "SNES", "input": "HD15/RGBS"}]})
-        from tinklebud import firmware as fw
+        from tinksmith import firmware as fw
         latest = fw.Release("1.99.29", "2026-12-12", "u", None)
         with mock.patch.object(fw, "releases", return_value=[latest]):
             text = drive([
@@ -134,7 +134,7 @@ class Wizard(unittest.TestCase):
     def test_firmware_staging_shows_install_guide(self):
         setup.save(self.root, {"tink": {"model": "6x-ce"}, "display": {"output": "1080p120"},
                                "sources": [{"name": "SNES", "input": "HD15/RGBS"}]})
-        from tinklebud import firmware as fw
+        from tinksmith import firmware as fw
         newer = fw.Release("1.99.30", "2026-12-19", "u", None)
         with mock.patch.object(fw, "releases", return_value=[newer]), \
                 mock.patch.object(wizard.cli, "main", return_value=0) as cli_main:
@@ -147,7 +147,7 @@ class Wizard(unittest.TestCase):
 
 
     def test_fine_tune_picks_by_button_and_can_cancel(self):
-        from tinklebud.profmap import ProfMap
+        from tinksmith.profmap import ProfMap
         setup.save(self.root, {"tink": {"model": "6x-ce"}, "display": {"output": "1080p120"},
                                "sources": [{"name": "SNES", "input": "HD15/RGBS"}]})
         pm = ProfMap()
@@ -165,7 +165,7 @@ class Wizard(unittest.TestCase):
         self.assertIn("Fill test ready", text)
         self.assertIn("a fill test is already on your buttons", text)
         self.assertNotIn("Button 2 · crop", text)     # test profiles aren't offered
-        data = json.loads((self.root / "tinklebud.json").read_text())
+        data = json.loads((self.root / "tinksmith.json").read_text())
         self.assertIn("pending_fit_test", data)
 
 

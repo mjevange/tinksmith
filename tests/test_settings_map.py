@@ -1,6 +1,6 @@
 import unittest
 
-from tinklebud.settings_map import SettingsMap, as_number
+from tinksmith.settings_map import SettingsMap, as_number
 from tests.fixtures import make_profile
 
 MAP = SettingsMap.bundled()

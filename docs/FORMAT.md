@@ -1,6 +1,6 @@
 # RetroTINK SD card and profile format notes
 
-What tinklebud relies on, and how sure we are of each piece. Offsets are given both as **file**
+What tinksmith relies on, and how sure we are of each piece. Offsets are given both as **file**
 offsets and as **body** offsets (body = file − 128), because the settings map uses body offsets.
 
 Most of the settings knowledge comes from the settings map in
@@ -32,10 +32,10 @@ resolution-dependent values on import; when it saves, it writes `.rt6`.
 
 The 6X CE's body layout matches Cruller's RT4K map wherever we've checked. Checks were made on firmware **1.99.29**. "Test save" means
 one setting changed between two consecutive device saves, and that setting was the only mapped
-difference (see [MAPPING-METHOD.md](MAPPING-METHOD.md)); "menu" means the value TINKleBUD
+difference (see [MAPPING-METHOD.md](MAPPING-METHOD.md)); "menu" means the value TinkSmith
 decodes matched what the device's menu showed.
 
-**Read: the device saved it, TINKleBUD decoded it**
+**Read: the device saved it, TinkSmith decoded it**
 
 | Setting (key) | Body offset | Checked by |
 |---|---|---|
@@ -62,7 +62,7 @@ uses mode 2 (CP 240p). Re-saving a profile with no changes leaves every mapped s
 | Outputs | 1080p60, 1080p50, 1440p60, 1440p50, 1080p120, 1080p100, 480p, 3840x1080p59.97, 1280x720p60.00, Custom 3–6 | no 4K60/4K50, no 1440p100/120; the two extra modes likely sit in the map's Custom 1/2 slots (unconfirmed) |
 | Inputs | Front: Composite, S-Video · RCA: YPbPr, RGsB, CVBS on Green · SCART: RGBS (75 ohm), RGsB, YPbPr, CVBS on Pin 20, CVBS on Green, Y/C on Pin 20/Red · HD-15: RGBHV, RGBS, RGsB, YPbPr, CVBS on Hsync, CVBS on Green, Y/C on Green/Red | no HDMI input, no HD-15 Y/C Enhanced |
 
-The menu calls inputs by these names; TINKleBUD uses the map's shorter names (`HD15/RGBS`,
+The menu calls inputs by these names; TinkSmith uses the map's shorter names (`HD15/RGBS`,
 `SCART/CVBS-20`, `Front/YC`…). With HDR on, Colorimetry "Auto" shows as "Auto (Rec. 2100)".
 
 **Black frame insertion differs on the 6X CE.** In Cruller's RT4K map, body 616 is BFI
@@ -72,7 +72,7 @@ was and has no visible effect. So on the 6X CE, BFI is turned on by writing
 `black-frame-insertion-setup.blur=1`. BFI is also unavailable (Strobe shows N/A) while
 **Sync Lock** is set to Triple Buffer; Frame or Gen allows it.
 
-**Write: TINKleBUD edited it, the device loaded it**
+**Write: TinkSmith edited it, the device loaded it**
 
 | Edit | Result on a 6X CE |
 |---|---|
@@ -121,7 +121,7 @@ power-on profile from the device menu and reading the file back.
 | `z_power_init_state` | 1 byte; read `01` with OSD/Firmware → Power Control → Auto Power Up Off | observed (meaning of the value unconfirmed) |
 | `*.rbf`, `rt4kup.bin` | Firmware; the device loads its FPGA image from the card at every boot, so it won't start without the card | observed |
 | `._*` | macOS AppleDouble files that ship inside some official card images; not profiles | certain |
-| `tinklebud.json` | TINKleBUD's setup (Tink model, display, sources), written by `tinklebud setup`; the device has no use for it | confirmed harmless: the 6X CE boots and runs normally with it |
+| `tinksmith.json` | TinkSmith's setup (Tink model, display, sources), written by `tinksmith setup`; the device has no use for it | confirmed harmless: the 6X CE boots and runs normally with it |
 
 Files the 6X CE writes are dated 2020-01-01 00:00 UTC (2019-12-31 in American time zones; it
 has no clock), which makes your own saves easy to spot among stock files. `setup --detect` uses

@@ -14,7 +14,7 @@ exactly one thing.
 5. Compare them:
 
    ```
-   tinklebud diff base.rt6 changed.rt6
+   tinksmith diff base.rt6 changed.rt6
    ```
 
 `diff` lists mapped settings that changed by name, then every other differing byte range as body
@@ -35,7 +35,7 @@ hdmi-output.hdr: HDR10 [8-bit]  ->  Off
 ```
 
 That's body offset 592 (file offset 720): 1 for HDR10, 0 for Off, the same as Cruller's RT4K map.
-`tinklebud set base.rt6 hdmi-output.hdr=Off -o x.rt6` reproduces it, changing only that byte
+`tinksmith set base.rt6 hdmi-output.hdr=Off -o x.rt6` reproduces it, changing only that byte
 and the CRC.
 
 ## Tips

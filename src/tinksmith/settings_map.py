@@ -285,17 +285,17 @@ class SettingsMap:
     @classmethod
     def bundled(cls, model=None) -> "SettingsMap":
         """The vendored map; with a devices.Model, plus that model's extra settings."""
-        text = resources.files("tinklebud").joinpath("data/rt4k_settings.json").read_text("utf-8")
+        text = resources.files("tinksmith").joinpath("data/rt4k_settings.json").read_text("utf-8")
         return cls(json.loads(text), model=model)
 
     @staticmethod
     def _virtual(model) -> list:
         return [
             DeviceSetting(
-                "bfi", model.bfi_offset, "TINKleBUD › Black Frame Insertion", "BFI",
+                "bfi", model.bfi_offset, "TinkSmith › Black Frame Insertion", "BFI",
                 f"BFI on/off as {model.name} stores it (body {model.bfi_offset})"),
             TextSetting(
-                "mask-file", 16, 255, "TINKleBUD › Processing/Effects › Mask", "Mask file",
+                "mask-file", 16, 255, "TinkSmith › Processing/Effects › Mask", "Mask file",
                 "image under mask/, as Load from File writes it; empty = none"),
         ]
 

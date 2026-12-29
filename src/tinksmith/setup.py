@@ -1,6 +1,6 @@
 """The user's setup: which Tink, which display, which sources. Stored on the card.
 
-`tinklebud.json` at the card root describes the three things a profile has to match:
+`tinksmith.json` at the card root describes the three things a profile has to match:
 
 * tink    - the RetroTINK model (detected from the card's firmware file)
 * display - the output the TV accepts (resolution/refresh) and whether it does HDR
@@ -19,7 +19,8 @@ from . import card, devices
 from .profile import Profile, ProfileError
 from .profmap import ProfMap
 
-SETUP_NAME = "tinklebud.json"
+SETUP_NAME = "tinksmith.json"
+LEGACY_NAMES = ("tinklebud.json",)   # TinkSmith was called TINKleBUD before 0.3.0
 # Files the 6X CE writes carry this timestamp (it has no clock): 2020-01-01 00:00 UTC.
 DEVICE_EPOCH = 1577836800
 
@@ -31,6 +32,8 @@ def path(root: Path) -> Path:
 def load(root: Path) -> dict | None:
     p = path(root)
     if not p.exists():
+        p = next((Path(root) / n for n in LEGACY_NAMES if (Path(root) / n).exists()), None)
+    if p is None:
         return None
     try:
         return json.loads(p.read_text("utf-8"))
@@ -41,6 +44,8 @@ def load(root: Path) -> dict | None:
 def save(root: Path, data: dict) -> Path:
     p = path(root)
     card.atomic_write(p, (json.dumps(data, indent=2) + "\n").encode("utf-8"))
+    for name in LEGACY_NAMES:   # the setup now lives under the new name only
+        (Path(root) / name).unlink(missing_ok=True)
     return p
 
 

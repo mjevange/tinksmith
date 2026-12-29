@@ -1,6 +1,6 @@
 """Find which output modes a TV accepts by trying them: test profiles on spare buttons.
 
-The card has to go to the RetroTINK and back, so the test is remembered in tinklebud.json
+The card has to go to the RetroTINK and back, so the test is remembered in tinksmith.json
 ("pending_output_test") and finished the next time the wizard runs.
 """
 
@@ -15,7 +15,7 @@ from .profile import Profile
 from .profmap import ProfMap
 from .settings_map import SettingsMap
 
-TEST_FOLDER = "_TINKleBUD output test"
+TEST_FOLDER = "_TinkSmith output test"
 
 
 def _base_profile(root: Path, pm: ProfMap) -> Path | None:
@@ -80,7 +80,7 @@ def start(ui, root: Path, data: dict, model) -> None:
         ui.say("  Turn it off first: Main Menu > Manage Profiles > Keep Cur. Res: Off (turn it back on after).")
     ui.say("At the TV: press each button and note which show a picture and which say")
     ui.say("'Invalid Format' or stay black. If one goes black, press a button that worked.")
-    ui.say("Then bring the card back and run tinklebud again: it will ask for the results.")
+    ui.say("Then bring the card back and run tinksmith again: it will ask for the results.")
 
 
 def resume(ui, root: Path, data: dict) -> None:

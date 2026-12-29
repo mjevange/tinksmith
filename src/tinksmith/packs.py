@@ -21,12 +21,12 @@ class PackError(Exception):
 
 
 def available(model_key: str | None = None) -> list:
-    """[(key, name, about)] of the packs that ship with TINKleBUD: recommended first, taster last.
+    """[(key, name, about)] of the packs that ship with TinkSmith: recommended first, taster last.
 
     With a model, only packs whose stock profiles that model's cards have.
     """
     found = []
-    for f in resources.files("tinklebud").joinpath("data/packs").iterdir():
+    for f in resources.files("tinksmith").joinpath("data/packs").iterdir():
         if f.name.endswith(".json"):
             d = json.loads(f.read_text("utf-8"))
             if model_key and d.get("models") and model_key not in d["models"]:
@@ -38,7 +38,7 @@ def available(model_key: str | None = None) -> list:
 
 
 def load(key: str) -> dict:
-    f = resources.files("tinklebud").joinpath(f"data/packs/{key}.json")
+    f = resources.files("tinksmith").joinpath(f"data/packs/{key}.json")
     if not f.is_file():
         raise PackError(f"no pack '{key}' (have: {', '.join(k for k, _, _ in available())})")
     return json.loads(f.read_text("utf-8"))

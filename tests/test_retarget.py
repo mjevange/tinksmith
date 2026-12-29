@@ -3,9 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tinklebud import devices, setup
-from tinklebud.profile import Profile
-from tinklebud.settings_map import SettingsMap
+from tinksmith import devices, setup
+from tinksmith.profile import Profile
+from tinksmith.settings_map import SettingsMap
 from tests.fixtures import make_profile
 from tests.test_cli import run
 

@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tinklebud import fresh, setup
-from tinklebud.profmap import ProfMap
+from tinksmith import fresh, setup
+from tinksmith.profmap import ProfMap
 from tests.fixtures import make_profile
 from tests.test_cli import run
 from tests.test_firmware import make_zip
@@ -51,7 +51,7 @@ class Fresh(unittest.TestCase):
 
     def test_known_running_version_makes_card_bootable(self):
         from unittest import mock
-        from tinklebud import firmware as fw
+        from tinksmith import firmware as fw
         from tests.test_firmware import make_zip
         new = make_zip({"rt4kup.bin": b"up30", "rt6x_199300.rbf": b"n", "rt4k_199300.rbf": b"4"})
         old = make_zip({"rt4kup.bin": b"up29", "rt6x_199290.rbf": b"o"})
@@ -67,7 +67,7 @@ class Fresh(unittest.TestCase):
 
     def test_running_newest_needs_no_install(self):
         from unittest import mock
-        from tinklebud import firmware as fw
+        from tinksmith import firmware as fw
         from tests.test_firmware import make_zip
         new = make_zip({"rt4kup.bin": b"u", "rt6x_199300.rbf": b"n"})
         with mock.patch.object(fw, "releases", return_value=[fw.Release("1.99.30", "", "new", None)]), \

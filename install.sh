@@ -1,26 +1,26 @@
 #!/usr/bin/env bash
-# TINKleBUD installer: puts a `tinklebud` command in ~/.local/bin.
+# TinkSmith installer: puts a `tinksmith` command in ~/.local/bin.
 #
-#   curl -fsSL https://mjevange.github.io/tinklebud/install.sh | bash
+#   curl -fsSL https://mjevange.github.io/tinksmith/install.sh | bash
 #
 # Install and start the wizard right away:
-#   curl -fsSL https://mjevange.github.io/tinklebud/install.sh | bash -s -- --run
+#   curl -fsSL https://mjevange.github.io/tinksmith/install.sh | bash -s -- --run
 #
 # Run it again any time to update. Works from any shell (bash, zsh, fish).
 set -euo pipefail
 
-REPO="${TINKLEBUD_REPO:-https://github.com/mjevange/tinklebud}"
-DEST="${TINKLEBUD_HOME:-$HOME/.local/share/tinklebud}"
+REPO="${TINKSMITH_REPO:-https://github.com/mjevange/tinksmith}"
+DEST="${TINKSMITH_HOME:-$HOME/.local/share/tinksmith}"
 BIN="$HOME/.local/bin"
-LAUNCHER="$BIN/tinklebud"
+LAUNCHER="$BIN/tinksmith"
 
 need() { command -v "$1" >/dev/null 2>&1 || { echo "error: required tool '$1' not found"; exit 1; }; }
 need git
 need python3
 python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' \
-  || { echo "error: TINKleBUD needs Python 3.10 or newer"; exit 1; }
+  || { echo "error: TinkSmith needs Python 3.10 or newer"; exit 1; }
 
-echo "Installing TINKleBUD -> $DEST"
+echo "Installing TinkSmith -> $DEST"
 if [ -d "$DEST/.git" ]; then
   git -C "$DEST" pull --ff-only --quiet || {
     echo "  existing copy has diverged; re-cloning"
@@ -34,11 +34,11 @@ fi
 mkdir -p "$BIN"
 cat > "$LAUNCHER" <<LAUNCH
 #!/usr/bin/env bash
-PYTHONPATH="$DEST/src" exec python3 -m tinklebud "\$@"
+PYTHONPATH="$DEST/src" exec python3 -m tinksmith "\$@"
 LAUNCH
 chmod +x "$LAUNCHER"
 echo "Launcher installed -> $LAUNCHER"
-echo "Version: $(PYTHONPATH="$DEST/src" python3 -m tinklebud --version)"
+echo "Version: $(PYTHONPATH="$DEST/src" python3 -m tinksmith --version)"
 
 if ! case ":$PATH:" in *":$BIN:"*) true;; *) false;; esac; then
   echo
@@ -48,11 +48,11 @@ fi
 
 if [ "${1:-}" = "--run" ]; then
   echo
-  { : < /dev/tty; } 2>/dev/null && PYTHONPATH="$DEST/src" exec python3 -m tinklebud < /dev/tty
-  PYTHONPATH="$DEST/src" exec python3 -m tinklebud
+  { : < /dev/tty; } 2>/dev/null && PYTHONPATH="$DEST/src" exec python3 -m tinksmith < /dev/tty
+  PYTHONPATH="$DEST/src" exec python3 -m tinksmith
 fi
 
 echo
 echo "Done. Start the wizard with:"
-echo "  tinklebud            # if ~/.local/bin is on your PATH"
+echo "  tinksmith            # if ~/.local/bin is on your PATH"
 echo "  $LAUNCHER"

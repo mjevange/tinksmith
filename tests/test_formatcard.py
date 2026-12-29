@@ -3,7 +3,7 @@ import unittest
 from types import SimpleNamespace
 from unittest import mock
 
-from tinklebud import formatcard
+from tinksmith import formatcard
 
 GB = 1000 ** 3
 LSBLK = json.dumps({"blockdevices": [

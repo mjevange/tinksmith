@@ -1,7 +1,7 @@
 import io
 import unittest
 
-from tinklebud.ui import UI, Quit
+from tinksmith.ui import UI, Quit
 
 
 def ui(*answers):
@@ -40,14 +40,15 @@ class UITests(unittest.TestCase):
         self.assertNotIn("\033[", out.getvalue())
 
     def test_banner_spells_the_name(self):
-        from tinklebud.ui import BANNER
+        from tinksmith.ui import BANNER
         rows = BANNER.strip("\n").splitlines()
         self.assertEqual(len(rows), 4)
-        # the lowercase l sits between K and e: "| |" columns right after K's "/ /"
-        self.assertIn("| |/ / | |  ___", rows[1])
+        # "TinkSmith": the k (| |__) runs into the S (/ __|), next to the anvil
+        self.assertIn("| |__ / __|", rows[1])
+        self.assertTrue(rows[0].startswith("  ____________"))   # the anvil
 
     def test_arrow_keys(self):
-        from tinklebud.ui import menu_key
+        from tinksmith.ui import menu_key
         self.assertEqual(menu_key("\x1b[B", 0, 3), ("move", 1))
         self.assertEqual(menu_key("\x1b[A", 0, 3), ("move", 2))   # wraps around
         self.assertEqual(menu_key("\r", 2, 3), ("choose", 2))
@@ -65,7 +66,7 @@ class UITests(unittest.TestCase):
         self.assertEqual(out.getvalue().count("firmware 1.99.30"), 1)  # not a TTY: one line
 
     def test_menu_rows_never_wider_than_terminal(self):
-        from tinklebud.ui import menu_rows
+        from tinksmith.ui import menu_rows
         long = "A dozen-or-so different CRT looks, one per button, all in 4:3 fill so only the look " * 2
         rows = menu_rows([("Taster: try them all", long), ("Short", "")], 0, 40)
         self.assertTrue(all(len(text) <= 40 for _, text in rows))

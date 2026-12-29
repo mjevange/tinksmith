@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tinklebud import devices, setup
-from tinklebud.settings_map import SettingsMap
+from tinksmith import devices, setup
+from tinksmith.settings_map import SettingsMap
 from tests.fixtures import make_profile
 from tests.test_cli import run
 
@@ -67,6 +67,13 @@ class SetupTests(unittest.TestCase):
         code, text = run("setup", self.root, "--tink", "auto", "--source", "PS2=HDMI")
         self.assertEqual(code, 2)
         self.assertIn("has no HDMI input", text)
+
+    def test_reads_and_migrates_the_old_setup_file(self):
+        (self.root / "tinklebud.json").write_text('{"tink": {"model": "6x-ce"}, "display": {}, "sources": []}')
+        self.assertEqual(setup.load(self.root)["tink"]["model"], "6x-ce")
+        setup.save(self.root, setup.load(self.root))
+        self.assertTrue((self.root / "tinksmith.json").exists())
+        self.assertFalse((self.root / "tinklebud.json").exists())
 
     def test_rejects_unknown_input(self):
         code, text = run("setup", self.root, "--source", "SNES=USB")

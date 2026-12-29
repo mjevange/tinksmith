@@ -179,7 +179,7 @@ def iter_profiles(root: Path):
 def backup(root: Path, dest: str | Path | None = None) -> Path:
     """Copy the whole card into a new timestamped folder and return it."""
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    parent = Path(dest).expanduser() if dest else Path.home() / "tinklebud-backups"
+    parent = Path(dest).expanduser() if dest else Path.home() / "tinksmith-backups"
     target = parent / f"card-{stamp}"
     if target.exists():
         raise CardError(f"{target} already exists")
@@ -191,7 +191,7 @@ def backup(root: Path, dest: str | Path | None = None) -> Path:
 def backup_file(path: str | Path, dest: str | Path | None = None) -> Path:
     """Copy one file into a timestamped backup folder and return the copy's path."""
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    parent = Path(dest).expanduser() if dest else Path.home() / "tinklebud-backups"
+    parent = Path(dest).expanduser() if dest else Path.home() / "tinksmith-backups"
     folder = parent / f"files-{stamp}"
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / Path(path).name
@@ -206,7 +206,7 @@ def backup_file(path: str | Path, dest: str | Path | None = None) -> Path:
 def atomic_write(path: Path, data: bytes) -> None:
     """Write via a temp file in the same folder, fsync, then rename over the target."""
     path = Path(path)
-    fd, tmp = tempfile.mkstemp(prefix=".tinklebud-", dir=path.parent)
+    fd, tmp = tempfile.mkstemp(prefix=".tinksmith-", dir=path.parent)
     try:
         with os.fdopen(fd, "wb") as f:
             f.write(data)
