@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate docs/banner.svg: the TINKleBUD README banner.
+"""Generate docs/banner.svg: the TinkSmith README banner.
 
 Original pixel lettering and a pixel "bud" logo on dark grey, with an RGB-split glitch and
 CRT scanlines. Everything is drawn as rectangles, so the SVG needs no fonts and renders the
@@ -17,31 +17,30 @@ PX = 15  # size of one font pixel
 
 GLYPHS = {
     "T": ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
-    "I": ["###", ".#.", ".#.", ".#.", ".#.", ".#.", "###"],
-    "N": ["#...#", "##..#", "#.#.#", "#.#.#", "#..##", "#...#", "#...#"],
-    "K": ["#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#"],
-    "l": ["#.", "#.", "#.", "#.", "#.", "#.", ".#"],
-    "e": [".....", ".....", ".###.", "#...#", "#####", "#....", ".###."],
-    "B": ["####.", "#...#", "#...#", "####.", "#...#", "#...#", "####."],
-    "U": ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
-    "D": ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."],
+    "i": ["#", ".", "#", "#", "#", "#", "#"],
+    "n": [".....", ".....", "####.", "#...#", "#...#", "#...#", "#...#"],
+    "k": ["#...", "#...", "#..#", "#.#.", "##..", "#.#.", "#..#"],
+    "S": [".####", "#....", "#....", ".###.", "....#", "....#", "####."],
+    "m": [".....", ".....", "##.#.", "#.#.#", "#.#.#", "#.#.#", "#.#.#"],
+    "t": [".#..", ".#..", "####", ".#..", ".#..", ".#..", "..##"],
+    "h": ["#....", "#....", "####.", "#...#", "#...#", "#...#", "#...#"],
 }
 
 # The bud: stem, two leaves, and a closed bud on top. g = leaf, w = bud/stem.
 LOGO = [
-    "...www...",
-    "..wwwww..",
-    "..wwwww..",
-    "...www...",
-    "....w....",
-    "gg..w....",
-    "ggg.w..gg",
-    ".gggw.ggg",
-    "....wggg.",
-    "....w....",
-    "....w....",
+    "...o....o...",
+    ".o....o.....",
+    "............",
+    "wwwwwwwwwwww",
+    ".wwwwwwwwwww",
+    "...wwwwwww..",
+    "....wwwww...",
+    "....wwwww...",
+    "...wwwwwww..",
+    "..wwwwwwwww.",
+    "..wwwwwwwww.",
 ]
-LOGO_COLORS = {"w": INK, "g": "#8be38b"}
+LOGO_COLORS = {"w": "#c9cdd6", "o": "#ffb347"}
 
 
 def pixels(text):
@@ -64,7 +63,7 @@ def rects(cells, ox, oy, size, fill, extra=""):
 
 
 def main():
-    cells, cols = pixels("TINKleBUD")
+    cells, cols = pixels("TinkSmith")
     logo_px = 12
     logo_w = len(LOGO[0]) * logo_px
     gap = 40
@@ -99,10 +98,10 @@ def main():
                            (tx - 60, ty + 4 * PX, 34, "#ff2e4d"),
                            (tx + 3 * PX * 6, ty + 7 * PX + 20, 40, "#2ee6ff")])
 
-    tagline = ("offline profile &amp; remote-button editor for RetroTINK SD cards")
+    tagline = ("forges &amp; mends RetroTINK SD cards: profiles, remote buttons, firmware")
     tag_y = ty + 7 * PX + 62
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="TINKleBUD">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="TinkSmith">
 <defs>
 <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity="0.22"/></pattern>
 <radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.55"/></radialGradient>
