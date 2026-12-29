@@ -4,6 +4,10 @@
 
 Usable by anyone: a guided wizard and a one-line install.
 
+- **Renamed TINKleBUD → TinkSmith** (command `tinksmith`, repo `mjevange/tinksmith`; old GitHub
+  links redirect). Cards with a `tinklebud.json` setup keep working; it's renamed to
+  `tinksmith.json` the next time the setup is saved.
+
 - **Wizard**: `tinklebud` with no command. Finds your card, auto-detects what it can, asks for
   each console *and how it's connected*, your TV's output and HDR, then offers the everyday
   jobs (check, fit a pack, buttons, packs, comparison rounds, output test, firmware).
